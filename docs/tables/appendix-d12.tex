@@ -1,0 +1,19 @@
+% Appendix D.12 (v16, p. 22). Worst-case risk by number of retained scores
+% Requires booktabs, graphicx and amsmath.
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\leavevmode
+\setbox0=\hbox{\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\multicolumn{1}{c}{} & \multicolumn{2}{c}{Exchangeable} & \multicolumn{2}{c}{Atomless i.i.d.} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Scores retained & Unrestricted & Dominant & Unrestricted & Dominant \\
+\midrule
+Largest only & 95\% & 100\% & 81.1425\% & 86.1425\% \\
+Largest two & 5\% & 10\% & 0.7129\% & 5.7129\% \\
+Largest three & 5\% & 5\% & 0.2698\% & 5.2698\% \\
+\bottomrule
+\end{tabular}}%
+\ifdim\wd0>\linewidth\resizebox{\linewidth}{!}{\box0}\else\box0\fi
+\endgroup

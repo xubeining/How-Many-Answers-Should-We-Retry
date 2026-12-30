@@ -1,0 +1,17 @@
+% Appendix B.1 (v16, p. 12). Disjoint failures on a finite population
+% Requires booktabs, graphicx and amsmath.
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\leavevmode
+\setbox0=\hbox{\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Type & Multiplicity & $G_1$ & $G_2$ & $\mathcal{R}(1,0)$ & $\mathcal{R}(2,0)$ \\
+\midrule
+I & 1 & -1 & 0 & 1/5 & 0 \\
+II & 1 & 0 & -1 & 0 & 2/7 \\
+III & 18 & 0 & 0 & 0 & 0 \\
+\bottomrule
+\end{tabular}}%
+\ifdim\wd0>\linewidth\resizebox{\linewidth}{!}{\box0}\else\box0\fi
+\endgroup

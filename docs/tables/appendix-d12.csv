@@ -1,0 +1,4 @@
+scores,exchangeable_pct,exchangeable_dominant_pct,atomless_iid_pct,atomless_iid_dominant_pct
+Largest only,95,100,81.1425,86.1425
+Largest two,5,10,0.7129,5.7129
+Largest three,5,5,0.2698,5.2698

@@ -1,0 +1,8 @@
+# Tested with CPython 3.12.7. Plotting, tables, verification and numerical replay.
+numpy==1.26.4
+pandas==2.2.2
+matplotlib==3.9.2
+pillow==10.4.0
+fonttools==4.51.0
+numba==0.60.0
+llvmlite==0.43.0

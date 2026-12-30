@@ -1,0 +1,3 @@
+region,flagged_gain,unflagged_gain
+$j\leq k$,"$\min(h_j,p)$","$\min(u_j,q+u_k-u_j)$"
+$j\geq k$,$p+h_j-h_k$,$q+u_j-u_k$

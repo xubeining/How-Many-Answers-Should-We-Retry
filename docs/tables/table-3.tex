@@ -1,0 +1,17 @@
+% Table 3 (v16, p. 11). Which settings may change after calibration?
+% Requires booktabs, graphicx and amsmath.
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\leavevmode
+\setbox0=\hbox{\begin{tabular}{@{}llll@{}}
+\toprule
+Rule & Fixed in advance & Free to choose & Score for one graded batch \\
+\midrule
+Reach & $B,c$ & Neither & $\mathcal{R}(B,c)$ over reachable failing prefixes \\
+Caps & $c$ & $B$ & $\mathcal{C}(c)$ over all failing prefixes \\
+Surface & Neither & $B,c$ & $\mathcal{S}=\sup_{c\geq 0}\mathcal{C}(c)$ \\
+\bottomrule
+\end{tabular}}%
+\ifdim\wd0>\linewidth\resizebox{\linewidth}{!}{\box0}\else\box0\fi
+\endgroup

@@ -1,0 +1,16 @@
+% Appendix D.17 (v16, p. 26). Two comparisons from the same graded batch
+% Requires booktabs, graphicx and amsmath.
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\leavevmode
+\setbox0=\hbox{\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Comparison & $c$ & $a$ & $k$ & $H$ & Minimum & Maximum \\
+\midrule
+Surface to Select at cap twenty & 0.05 & 0 & 16 & 1 & 0.20 & 15.20 \\
+Select at caps twelve and twenty & 0 & 2 & 16 & 2 & 0 & 14 \\
+\bottomrule
+\end{tabular}}%
+\ifdim\wd0>\linewidth\resizebox{\linewidth}{!}{\box0}\else\box0\fi
+\endgroup

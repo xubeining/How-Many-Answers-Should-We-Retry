@@ -1,0 +1,25 @@
+% Table 4 (v16, p. 30). Outcomes if every answer were replaced
+% Requires booktabs, graphicx and amsmath.
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\leavevmode
+\setbox0=\hbox{\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Dataset & $N$ & First & Lost & Repairs & Regressions & Gain & $s$ & $K$ \\
+\midrule
+ARC-Easy & 2,376 & 1,487 & 39 & 789.8 & 41.2 & 748.6 & 118 & 50 \\
+ARC-Challenge & 1,172 & 513 & 36 & 544.0 & 38.6 & 505.4 & 58 & 50 \\
+MMLU-Pro & 5,000 & 964 & 339 & 1,398.0 & 362.0 & 1,036.0 & 250 & 50 \\
+HumanEval+ & 164 & 43 & 2 & 71.2 & 2.0 & 69.2 & 8 & 8 \\
+MBPP+ & 378 & 143 & 10 & 104.0 & 12.2 & 91.8 & 18 & 18 \\
+CRUXEval-O & 800 & 138 & 58 & 107.8 & 67.4 & 40.4 & 40 & 40 \\
+LCB Execution & 479 & 73 & 47 & 62.0 & 52.0 & 10.0 & 23 & 23 \\
+Spider & 1,034 & 219 & 25 & 416.4 & 27.8 & 388.6 & 51 & 50 \\
+BIRD & 1,534 & 109 & 16 & 485.2 & 20.0 & 465.2 & 76 & 50 \\
+\midrule
+Total & 12,937 & 3,689 & 572 & 3,978.4 & 623.2 & 3,355.2 &  &  \\
+\bottomrule
+\end{tabular}}%
+\ifdim\wd0>\linewidth\resizebox{\linewidth}{!}{\box0}\else\box0\fi
+\endgroup

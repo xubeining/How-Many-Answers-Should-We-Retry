@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this artifact, please cite the accompanying preprint."
+title: "How Many Answers Should We Retry? The Limits of Re-optimization after Conformal Calibration"
+type: software
+version: "16"
+authors:
+  - family-names: Xu
+    given-names: Beining
+  - family-names: Wang
+    given-names: Sichen
+  - family-names: Kuang
+    given-names: Chenxi
+  - family-names: Yang
+    given-names: Yixin
+  - family-names: Wang
+    given-names: Zhiyuan
+  - family-names: Xu
+    given-names: Kaidi
+repository-code: "https://github.com/xubeining/How-Many-Answers-Should-We-Retry"

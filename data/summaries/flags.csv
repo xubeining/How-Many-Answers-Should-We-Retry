@@ -1,0 +1,10 @@
+dataset,n,flag,veto,equal
+ARC-Easy,2376,15,5,7481
+ARC-Challenge,1172,23,3,2623
+MMLU-Pro,5000,190,91,6603
+HumanEval+,164,1,0,0
+MBPP+,378,9,0,0
+CRUXEval-O,800,69,160,581
+LCB-Execution-v2,479,67,194,366
+Spider,1034,79,28,2
+BIRD,1534,233,206,119

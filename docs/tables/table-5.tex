@@ -1,0 +1,16 @@
+% Table 5 (v16, p. 36). Failures visible on the four-price grid
+% Requires booktabs, graphicx and amsmath.
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\leavevmode
+\setbox0=\hbox{\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Policy & On grid & Grid rate & Missed by grid & All prices & All-price rate \\
+\midrule
+Surface & 8,854 & 1.97\% & 13,646 & 22,500 & 5.00\% \\
+\textbf{Select} & \textbf{20,175} & \textbf{4.48\%} & \textbf{2,325} & \textbf{22,500} & \textbf{5.00\%} \\
+\bottomrule
+\end{tabular}}%
+\ifdim\wd0>\linewidth\resizebox{\linewidth}{!}{\box0}\else\box0\fi
+\endgroup

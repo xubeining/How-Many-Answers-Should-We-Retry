@@ -1,0 +1,16 @@
+% Appendix C.2 (v16, p. 13). Maximal extension of a feasible pair
+% Requires booktabs, graphicx and amsmath.
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\leavevmode
+\setbox0=\hbox{\begin{tabular}{@{}lll@{}}
+\toprule
+Position & $P_j$ & $Q_j$ \\
+\midrule
+$j\leq k$ & $\min(h_j,p)$ & $\min(u_j,q+u_k-u_j)$ \\
+$j\geq k$ & $p+h_j-h_k$ & $q+u_j-u_k$ \\
+\bottomrule
+\end{tabular}}%
+\ifdim\wd0>\linewidth\resizebox{\linewidth}{!}{\box0}\else\box0\fi
+\endgroup

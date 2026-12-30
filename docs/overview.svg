@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="260" viewBox="0 0 1000 260" role="img">
+<title>In this CRUXEval-O replay, 16 retries gain one answer. All 20 gain zero.</title>
+<rect width="1000" height="260" rx="16" fill="#0c2336"/>
+<text x="38" y="42" font-family="Arial, sans-serif" font-size="15" fill="#a4bed1" font-weight="600" text-anchor="start">CRUXEval-O    /    40 requests    /    Free credits</text>
+<text x="38" y="96" font-family="Arial, sans-serif" font-size="38" fill="#f5faff" font-weight="700" text-anchor="start">16 of 20 retries</text>
+<rect x="39" y="119" width="12" height="30" rx="2" fill="#52e3c4"/>
+<rect x="55" y="119" width="12" height="30" rx="2" fill="#52e3c4"/>
+<rect x="71" y="119" width="12" height="30" rx="2" fill="#52e3c4"/>
+<rect x="87" y="119" width="12" height="30" rx="2" fill="#52e3c4"/>
+<rect x="103" y="119" width="12" height="30" rx="2" fill="#52e3c4"/>
+<rect x="119" y="119" width="12" height="30" rx="2" fill="#52e3c4"/>
+<rect x="135" y="119" width="12" height="30" rx="2" fill="#52e3c4"/>
+<rect x="151" y="119" width="12" height="30" rx="2" fill="#52e3c4"/>
+<rect x="167" y="119" width="12" height="30" rx="2" fill="#52e3c4"/>
+<rect x="183" y="119" width="12" height="30" rx="2" fill="#52e3c4"/>
+<rect x="199" y="119" width="12" height="30" rx="2" fill="#52e3c4"/>
+<rect x="215" y="119" width="12" height="30" rx="2" fill="#52e3c4"/>
+<rect x="231" y="119" width="12" height="30" rx="2" fill="#52e3c4"/>
+<rect x="247" y="119" width="12" height="30" rx="2" fill="#52e3c4"/>
+<rect x="263" y="119" width="12" height="30" rx="2" fill="#52e3c4"/>
+<rect x="279" y="119" width="12" height="30" rx="2" fill="#52e3c4"/>
+<rect x="295" y="119" width="12" height="30" rx="2" fill="#315168"/>
+<rect x="311" y="119" width="12" height="30" rx="2" fill="#315168"/>
+<rect x="327" y="119" width="12" height="30" rx="2" fill="#315168"/>
+<rect x="343" y="119" width="12" height="30" rx="2" fill="#315168"/>
+<text x="39" y="188" font-family="Arial, sans-serif" font-size="17" fill="#52e3c4" font-weight="600" text-anchor="start">Select</text>
+<text x="183" y="188" font-family="Arial, sans-serif" font-size="17" fill="#f5faff" font-weight="600" text-anchor="start">+1 correct answer</text>
+<text x="39" y="217" font-family="Arial, sans-serif" font-size="17" fill="#a4bed1" font-weight="500" text-anchor="start">Full budget</text>
+<text x="183" y="217" font-family="Arial, sans-serif" font-size="17" fill="#a4bed1" font-weight="400" text-anchor="start">No net change</text>
+<path d="M403 32 V227" stroke="#315168" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="449" y="42" font-family="Arial, sans-serif" font-size="17" fill="#f5faff" font-weight="600" text-anchor="start">Net gain in correct answers</text>
+<path d="M474 188 H954" stroke="#315168" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="457" y="193" font-family="Arial, sans-serif" font-size="14" fill="#a4bed1" font-weight="500" text-anchor="end">0</text>
+<path d="M474 111 H954" stroke="#315168" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="457" y="116" font-family="Arial, sans-serif" font-size="14" fill="#a4bed1" font-weight="500" text-anchor="end">+1</text>
+<text x="474" y="213" font-family="Arial, sans-serif" font-size="14" fill="#a4bed1" font-weight="400" text-anchor="middle">0</text>
+<text x="570" y="213" font-family="Arial, sans-serif" font-size="14" fill="#a4bed1" font-weight="400" text-anchor="middle">4</text>
+<text x="666" y="213" font-family="Arial, sans-serif" font-size="14" fill="#a4bed1" font-weight="400" text-anchor="middle">8</text>
+<text x="762" y="213" font-family="Arial, sans-serif" font-size="14" fill="#a4bed1" font-weight="400" text-anchor="middle">12</text>
+<text x="858" y="213" font-family="Arial, sans-serif" font-size="14" fill="#52e3c4" font-weight="600" text-anchor="middle">16</text>
+<text x="954" y="213" font-family="Arial, sans-serif" font-size="14" fill="#a4bed1" font-weight="400" text-anchor="middle">20</text>
+<text x="715" y="241" font-family="Arial, sans-serif" font-size="14" fill="#a4bed1" font-weight="400" text-anchor="middle">Number of retries</text>
+<path d="M474 188 H498 V188 H522 V188 H546 V188 H570 V188 H594 V188 H618 V188 H642 V188 H666 V188 H690 V111 H714 V188 H738 V188 H762 V111 H786 V111 H810 V111 H834 V111 H858 V111" stroke="#52e3c4" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+<path d="M858 111 H882 V111 H906 V188 H930 V188 H954 V188" stroke="#ffac76" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+<path d="M858 106 V88" stroke="#52e3c4" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="858" y="79" font-family="Arial, sans-serif" font-size="15" fill="#52e3c4" font-weight="600" text-anchor="middle">Select</text>
+<circle cx="858" cy="111" r="6" fill="#52e3c4" stroke="#0c2336" stroke-width="2"/>
+<circle cx="954" cy="188" r="6" fill="#ffac76" stroke="#0c2336" stroke-width="2"/>
+</svg>

@@ -1,0 +1,4 @@
+rule,fixed_in_advance,free_to_choose,score
+Reach,"$B,c$",Neither,"$\mathcal{R}(B,c)$ over reachable failing prefixes"
+Caps,$c$,$B$,$\mathcal{C}(c)$ over all failing prefixes
+Surface,Neither,"$B,c$",$\mathcal{S}=\sup_{c\geq 0}\mathcal{C}(c)$
