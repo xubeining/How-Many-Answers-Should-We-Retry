@@ -4,7 +4,7 @@
 
 ### The Limits of Re-optimization after Conformal Calibration
 
-**Beining Xu · Sichen Wang · Chenxi Kuang · Yixin Yang · Zhiyuan Wang · Kaidi Xu**
+**Beining Xu · Sichen Wang · Chengxi Kuang · Yixin Yang · Zhiyuan Wang · Kaidi Xu**
 
 [Paper](paper/Select-CRC-v16.pdf) &nbsp; / &nbsp; [All figures](docs/figures/README.md) &nbsp; / &nbsp; [All tables](docs/tables/README.md) &nbsp; / &nbsp; [Reproduction guide](docs/REPRODUCE.md) &nbsp; / &nbsp; [中文说明](README.zh-CN.md)
 
@@ -87,15 +87,3 @@ When credits expire, Select retains **92.8%** of Full's net gain while using **1
 | [Verification](docs/VERIFICATION.md) | Checks performed, tolerances and limits of reproduction |
 
 The study uses Qwen3-0.6B and Qwen3-4B. The replay starts from frozen numerical records. Raw prompts, generated text, model weights and external grading runtimes are outside this distribution. The budget counts large-model retries. Auxiliary samples, grading and latency are excluded.
-
-## Citation
-
-```bibtex
-@misc{xu2026retry,
-  title  = {How Many Answers Should We Retry? The Limits of Re-optimization after Conformal Calibration},
-  author = {Xu, Beining and Wang, Sichen and Kuang, Chenxi and Yang, Yixin and Wang, Zhiyuan and Xu, Kaidi},
-  year   = {2026},
-  note   = {Preprint, version 16},
-  url    = {https://github.com/xubeining/How-Many-Answers-Should-We-Retry}
-}
-```
