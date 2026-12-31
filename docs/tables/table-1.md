@@ -1,6 +1,6 @@
 # Table 1 · Calibration scope and spending under a common ranking
 
-[All tables](README.md) · [CSV](table-1.csv) · [LaTeX](table-1.tex) · [v16, page 6](../../paper/Select-CRC-v16.pdf#page=6)
+[All tables](README.md) · [CSV](table-1.csv) · [LaTeX](table-1.tex) · [arXiv page 6](https://arxiv.org/pdf/2612.49050v1#page=6)
 
 | Rule | Calibration scope | $B=K$, $c=0$<br>Calls | $B=K$, $c=0$<br>$G$ | $B=K$, $c=0$<br>Fail (%) | $B=K$, $c=0.20$<br>Calls | $B=K$, $c=0.20$<br>$U$ | $B=K$, $c=0.20$<br>Fail (%) | Any cap, fail (%)<br>Grid | Any cap, fail (%)<br>All prices |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |

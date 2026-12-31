@@ -1,7 +1,7 @@
-"""Replot all nine v16 figures from the paired replay summaries and case paths.
+"""Replot all nine figures from the paired replay summaries and case paths.
 
 Usage
-    python src/select_crc/figures.py --data data/summaries --out docs/figures
+    python src/select_crc/figures.py --data data/summaries --out build/figures
 
 PNG and SVG have fixed metadata and deterministic SVG element identifiers.
 No paper PDF, TeX installation, external font, network, GPU or API is needed.
@@ -27,8 +27,10 @@ import pandas as pd
 
 if __package__:
     from .figure_case import reconstruct
+    from .preprint import ARXIV_ID, PDF_URL
 else:
     from figure_case import reconstruct
+    from preprint import ARXIV_ID, PDF_URL
 
 
 INK, MUTED, LINE = "#102B42", "#496277", "#D8E2EC"
@@ -825,7 +827,7 @@ def write_index(directory):
         "[Overview](../../README.md) · [Tables](../tables/README.md) · "
         "[Plotting code](../../src/select_crc/figures.py) · [Replay protocol](../../replay/README.md)",
         "",
-        "All nine figures follow the v16 numbering. These plots use the underlying data and a layout "
+        f"Page links open the original figures in [arXiv:{ARXIV_ID}]({PDF_URL}). These plots use the underlying data and a layout "
         "adapted for the web. Each SVG remains sharp when enlarged.",
         "",
         "![Calibration on 19 graded batches and two decisions from the same cutoff](figure-02.png)",
@@ -840,7 +842,7 @@ def write_index(directory):
             folder = "case" if source == "paths" else "summaries"
             links.append(f"[{source}](../../data/{folder}/{source}.csv)")
         lines.append(
-            f"| {index} | {page} | [{name}]({stem}.png) | {' · '.join(links)} | "
+            f"| {index} | [{page}]({PDF_URL}#page={page}) | [{name}]({stem}.png) | {' · '.join(links)} | "
             f"[PNG]({stem}.png) · [SVG]({stem}.svg) |"
         )
     lines += [
@@ -850,7 +852,7 @@ def write_index(directory):
         "From the repository root, install the [dependencies](../../requirements.txt) and run",
         "",
         "```sh",
-        "python src/select_crc/figures.py --data data/summaries --out docs/figures",
+        "python src/select_crc/figures.py --data data/summaries --out build/figures",
         "```",
         "",
         "The generator works offline. It checks the means and standard deviations in Figures 7 and 9 "
@@ -886,7 +888,7 @@ def main():
     cli.add_argument(
         "--case", type=Path, help="Default: ../case/paths.csv relative to --data"
     )
-    cli.add_argument("--out", type=Path, default=ROOT / "docs" / "figures")
+    cli.add_argument("--out", type=Path, default=ROOT / "build" / "figures")
     args = cli.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     style()

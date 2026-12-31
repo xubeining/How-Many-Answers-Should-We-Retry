@@ -1,4 +1,4 @@
-"""Rebuild the five numbered tables and four appendix displays in Select v16.
+"""Rebuild the five numbered tables and four appendix displays in the paper.
 
 Only the standard library is needed. The empirical tables consume frozen replay
 summaries. The analytical examples use the equations and inputs in the paper.
@@ -12,6 +12,11 @@ from decimal import Decimal, localcontext
 from fractions import Fraction as F
 from pathlib import Path
 from statistics import mean
+
+if __package__:
+    from .preprint import ARXIV_ID, PDF_URL, read_pdf
+else:
+    from preprint import ARXIV_ID, PDF_URL, read_pdf
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -560,7 +565,7 @@ def markdown(table):
         f"# {table.label} · {table.title}",
         "",
         f"[All tables](README.md) · [CSV]({table.name}.csv) · [LaTeX]({table.name}.tex) "
-        f"· [v16, page {table.page}](../../paper/Select-CRC-v16.pdf#page={table.page})",
+        f"· [arXiv page {table.page}]({PDF_URL}#page={table.page})",
         "",
     ]
     headers = table.headers[:]
@@ -602,7 +607,7 @@ def latex(table):
         return " & ".join(escape(v) for v in values) + r" \\"
 
     lines = [
-        f"% {table.label} (v16, p. {table.page}). {table.title}",
+        f"% {table.label}. {table.title} | {PDF_URL}#page={table.page}",
         r"% Requires booktabs, graphicx and amsmath.",
         r"\begingroup",
         r"\small",
@@ -637,8 +642,8 @@ def latex(table):
     return "\n".join(lines) + "\n"
 
 
-def check_paper(out, path):
-    """Check numeric table bodies against the rendered v16 preprint, including exact fractions."""
+def check_paper(out, pdf_bytes):
+    """Check table bodies against the published arXiv layout, including exact fractions."""
     import re
     import pymupdf
 
@@ -654,7 +659,11 @@ def check_paper(out, path):
         "appendix-d17": (26, (270, 334, 464, 362), 1),
     }
     count = 0
-    with pymupdf.open(path) as paper:
+    with pymupdf.open(stream=pdf_bytes, filetype="pdf") as paper:
+        check(
+            f"arXiv:{ARXIV_ID}" in paper[0].get_text(),
+            f"This layout check requires arXiv:{ARXIV_ID}. Download {PDF_URL}.",
+        )
         for name, (page, (left, top, right, bottom), skip) in blocks.items():
             values = []
             for x0, y0, x1, y1, word, *_ in paper[page - 1].get_text("words"):
@@ -677,7 +686,8 @@ def check_paper(out, path):
                     f"{name} cell {i} has {actual}, PDF has {expected}",
                 )
             count += len(cells)
-    print(f"Matched {count} numeric cells across {len(blocks)} tables to the v16 PDF.")
+    print(f"Matched {count} numeric cells across {len(blocks)} tables to arXiv:{ARXIV_ID}.")
+    return count
 
 
 def build(data, out):
@@ -696,7 +706,7 @@ def build(data, out):
     index = [
         "# Select · Paper tables",
         "",
-        "Five numbered tables and four unnumbered displays from the v16 preprint. "
+        f"Five numbered tables and four unnumbered displays from [arXiv:{ARXIV_ID}]({PDF_URL}). "
         "Open a table for its assumptions and inputs, or use the CSV and LaTeX files directly.",
         "",
         "| Paper | Page | Table | Source | Files |",
@@ -718,7 +728,7 @@ def build(data, out):
         for ext, text in (("md", markdown(table)), ("tex", latex(table))):
             (out / f"{table.name}.{ext}").write_bytes(text.encode("utf-8"))
         index.append(
-            f"| {table.label} | {table.page} | [{table.title}]({table.name}.md) "
+            f"| {table.label} | [{table.page}]({PDF_URL}#page={table.page}) | [{table.title}]({table.name}.md) "
             f"| {table.kind} | [CSV]({table.name}.csv) · [TeX]({table.name}.tex) |"
         )
     index += [
@@ -728,7 +738,7 @@ def build(data, out):
         "Run from the repository root with Python 3.10 or newer.",
         "",
         "```sh",
-        "python src/select_crc/tables.py --data data/summaries --out docs/tables",
+        "python src/select_crc/tables.py --data data/summaries --out build/tables",
         "```",
         "",
         "The [generator](../../src/select_crc/tables.py) uses only the Python standard library to rebuild tables. "
@@ -743,11 +753,11 @@ def build(data, out):
         "",
         "### Check the numbers against the paper",
         "",
-        "With PyMuPDF installed, the following command also compares all 190 numeric cells "
-        "in seven tables against the [v16 PDF](../../paper/Select-CRC-v16.pdf). "
-        "Page positions are specific to this edition.",
+        f"With PyMuPDF installed, compare 190 numeric cells in seven tables with the [arXiv PDF]({PDF_URL}). "
+        "The command reads the PDF in memory. For an offline check, append the path to your downloaded "
+        "copy of this version after `--check-paper`.",
         "",
-        "    python src/select_crc/tables.py --check-paper paper/Select-CRC-v16.pdf",
+        "    python src/select_crc/tables.py --check-paper",
         "",
         "## Formats",
         "",
@@ -764,16 +774,15 @@ def build(data, out):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data", type=Path, default=ROOT / "data/summaries")
-    parser.add_argument("--out", type=Path, default=ROOT / "docs/tables")
+    parser.add_argument("--out", type=Path, default=ROOT / "build/tables")
     parser.add_argument(
         "--check-paper",
-        type=Path,
         metavar="PDF",
         nargs="?",
-        const=ROOT / "paper/Select-CRC-v16.pdf",
-        help="Also check numeric cells against the v16 PDF (requires PyMuPDF)",
+        const="arxiv",
+        help=f"Compare with arXiv:{ARXIV_ID} online or supply a local copy (requires PyMuPDF).",
     )
     args = parser.parse_args()
     build(args.data, args.out)
     if args.check_paper:
-        check_paper(args.out, args.check_paper)
+        check_paper(args.out, read_pdf(args.check_paper))

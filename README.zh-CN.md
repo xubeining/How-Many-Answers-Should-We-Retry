@@ -1,8 +1,8 @@
 # 应该重做多少道题？
 
-**How Many Answers Should We Retry?** · The Limits of Re-optimization after Conformal Calibration
+**How Many Answers Should We Retry: The Limits of Re-optimization after Conformal Calibration**
 
-[English](README.md) · [论文 v16](paper/Select-CRC-v16.pdf) · [全部图](docs/figures/README.md) · [全部表](docs/tables/README.md) · [核验记录](docs/VERIFICATION.md)
+[English](README.md) · [arXiv 论文](https://arxiv.org/abs/2612.49050) · [论文 PDF](https://arxiv.org/pdf/2612.49050) · [全部图](docs/figures/README.md) · [全部表](docs/tables/README.md) · [核验记录](docs/VERIFICATION.md)
 
 ![40 道代码理解题得到 20 次重做额度。选前 16 次可多答对 1 道，第 18 次又损失 1 道。](docs/overview.svg)
 
@@ -20,15 +20,17 @@ python -m pip install -r requirements.txt
 python reproduce.py
 ```
 
-默认生成的图表在 `build/figures/` 和 `build/tables/`。查看已生成的版本可直接打开 [图目录](docs/figures/README.md) 和 [表目录](docs/tables/README.md)。
+默认复现和逐题回放都可以离线运行，无需论文 PDF。生成的图表在 `build/figures/` 和 `build/tables/`。查看已生成的版本可直接打开 [图目录](docs/figures/README.md) 和 [表目录](docs/tables/README.md)，点击页码可跳转到 arXiv 原文。
 
 | 想核对什么 | 命令 |
 | --- | --- |
 | 检查原始文件完整性 | `python reproduce.py --verify-only` |
 | 从逐题数值记录重新计算全部 16 份汇总，再生成图表 | `python reproduce.py --full` |
 | 用有限枚举检验定理 4、命题 5 和定理 8 等结论 | `python reproduce.py --theory` |
-| 核对 PDF 中的 190 个数值，并导出原版矢量图 | 先安装 `requirements-audit.txt`，再执行 `python reproduce.py --check-paper` |
+| 核对 arXiv 论文中的 190 个数值并导出 9 张原版矢量图 | 先运行 `python -m pip install -r requirements-audit.txt`，再执行 `python reproduce.py --check-paper` |
 | 用数值特征重新拟合决策模型 | 先安装 `refit/requirements.txt`，再执行 `python refit/run.py --all` |
+
+核对论文时，`--check-paper` 会在内存中读取 [arXiv v1](https://arxiv.org/pdf/2612.49050v1)，将 9 张图导出到 `build/paper-figures/`。若需离线核对，可提前将该版本下载到仓库外，运行 `python reproduce.py --check-paper "../2612.49050v1.pdf"`，并把引号内的路径替换为实际文件路径。检查结果见 `build/verification.json`。
 
 ## 主要发现
 

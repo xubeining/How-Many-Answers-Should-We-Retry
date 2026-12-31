@@ -12,8 +12,8 @@ We checked this artifact on Windows using CPython 3.12.7. The reference environm
 | [Worked example](../replay/export_case.py) | Recovered 400 ranked positions, 19 calibration scores and the two zero-price decisions. |
 | [Figures](figures/README.md) | Rebuilt 9 PNGs, 9 SVGs and the index. All 19 files matched byte for byte in a clean checkout. |
 | [Tables](tables/README.md) | Rebuilt 9 Markdown, 9 CSV and 9 LaTeX files plus the index. All 28 files matched byte for byte. All nine LaTeX fragments compiled. |
-| [PDF comparison](../src/select_crc/tables.py) | 190 of 190 numeric cells agreed with the v16 preprint. Table 3 and Appendix C.2 are symbolic transcriptions. |
-| [Vector drawings](../tools/paper_figures.py) | All nine drawings exported from the paper matched the corresponding archived PDF renderings. |
+| [PDF comparison](../src/select_crc/tables.py) | 190 of 190 numeric cells agreed with [arXiv:2612.49050v1](https://arxiv.org/pdf/2612.49050v1). Table 3 and Appendix C.2 are symbolic transcriptions. |
+| [Vector drawings](../tools/paper_figures.py) | The content streams and bounding boxes of all nine exported drawings matched the original figures in the arXiv PDF. The arXiv watermark is excluded. |
 | [Model refits](../refit/run.py) | 45 of 45 dataset–round fits passed. Exact agreement for Guard and Relative order, screen decisions and rounded forecast increments. Four probabilities agreed to absolute tolerance 1e-12. |
 | [Preparation](../src/preparation/test_preparation.py) | Six tests passed using synthetic inputs. |
 
@@ -38,4 +38,4 @@ The [event checks](../tests/check_events.py) and [projection checks](../tests/ch
 
 The 450,000 rotations reuse the same 64,685 retry outcomes. The reported failure rates describe a randomized replay of a fixed archive. Surface and Select share the continuum event, with 22,500 positive cases. Checking four prices detects 8,854 of these for Surface and 20,175 for Select. The latter comparison is sensitive to the grid. The 5% marginal bound assumes exchangeable batches and fixed decision inputs.
 
-Run `python reproduce.py --full --theory --check-paper --strict` with [the audit dependencies](../requirements-audit.txt) to repeat the clean comparison. Refitting is a separate stage.
+Run `python reproduce.py --full --theory --strict` for the offline comparison on the reference platform. To include arXiv, install [the audit dependencies](../requirements-audit.txt) and follow the [PDF comparison instructions](REPRODUCE.md#compare-directly-with-the-preprint). Refitting is a separate stage.

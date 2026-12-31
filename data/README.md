@@ -36,4 +36,4 @@ Each link opens the reference CSV. Counts of events per setting can be recovered
 
 The `grid` column accumulates failures through the current price. At the largest cap, use the final price 0.30 to count the union over all four prices. The `simultaneous` column in certmenu is the common band violation. Proposition 5 makes this the joint decision failure for Surface and Select. A corresponding equality for Lower would be incorrect.
 
-The original benchmark releases and external tools retain their respective terms. The [preprint](../paper/Select-CRC-v16.pdf#page=30) gives versions, splits and citations. See [preparation](../src/preparation/README.md) for the parts that precede the numerical archives.
+The original benchmark releases and external tools retain their respective terms. [Appendix E on arXiv](https://arxiv.org/pdf/2612.49050v1#page=30) gives versions, splits and citations. See [preparation](../src/preparation/README.md) for the parts that precede the numerical archives.

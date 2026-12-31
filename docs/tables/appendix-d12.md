@@ -1,6 +1,6 @@
 # Appendix D.12 · Worst-case risk by number of retained scores
 
-[All tables](README.md) · [CSV](appendix-d12.csv) · [LaTeX](appendix-d12.tex) · [v16, page 22](../../paper/Select-CRC-v16.pdf#page=22)
+[All tables](README.md) · [CSV](appendix-d12.csv) · [LaTeX](appendix-d12.tex) · [arXiv page 22](https://arxiv.org/pdf/2612.49050v1#page=22)
 
 | Scores retained | Exchangeable<br>Unrestricted | Exchangeable<br>Dominant | Atomless i.i.d.<br>Unrestricted | Atomless i.i.d.<br>Dominant |
 | :--- | ---: | ---: | ---: | ---: |

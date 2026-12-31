@@ -1,4 +1,4 @@
-"""Build the v16 exhibits in build/ without modifying any reference file."""
+"""Build the paper's exhibits in build/ without modifying any reference file."""
 
 import argparse
 from hashlib import sha256
@@ -7,6 +7,8 @@ from pathlib import Path
 import os
 import subprocess
 import sys
+
+from src.select_crc.preprint import ARXIV_ID, read_pdf
 
 ROOT = Path(__file__).resolve().parent
 BUILD = ROOT / "build"
@@ -71,8 +73,10 @@ def main():
     )
     ap.add_argument(
         "--check-paper",
-        action="store_true",
-        help="Compare numeric cells with v16 and extract vector originals. Requires PyMuPDF.",
+        nargs="?",
+        const="arxiv",
+        metavar="PDF",
+        help=f"Check arXiv:{ARXIV_ID} in memory or provide a local PDF. Requires PyMuPDF.",
     )
     ap.add_argument(
         "--strict",
@@ -90,6 +94,16 @@ def main():
     integrity()
     if args.verify_only:
         return
+    if args.check_paper:
+        try:
+            from tools.paper_figures import extract
+        except ModuleNotFoundError as exc:
+            if exc.name != "pymupdf":
+                raise
+            ap.error("Run python -m pip install -r requirements-audit.txt first.")
+        from src.select_crc.tables import check_paper
+
+        paper = read_pdf(args.check_paper)
     BUILD.mkdir(exist_ok=True)
     os.environ.setdefault("MPLCONFIGDIR", str(BUILD / "mpl-cache"))
     os.environ["PYTHONUTF8"] = "1"
@@ -111,7 +125,6 @@ def main():
         data,
         "--out",
         BUILD / "tables",
-        *(["--check-paper"] if args.check_paper else []),
     )
     run(
         "src/select_crc/figures.py",
@@ -125,21 +138,15 @@ def main():
     run("tools/cover.py", "--data", data, "--out", BUILD / "overview.svg")
     if digest(BUILD / "overview.svg") != digest(ROOT / "docs/overview.svg"):
         raise ValueError("README example differs from the reference")
+    cells = drawings = None
     if args.check_paper:
-        run("tools/paper_figures.py")
-        import pymupdf
-
-        for i in range(1, 10):
-            filename = f"figure-{i:02d}.pdf"
-            with pymupdf.open(ROOT / "paper/figures" / filename) as ref, pymupdf.open(
-                BUILD / "paper-figures" / filename
-            ) as generated:
-                if ref[0].get_pixmap().samples != generated[0].get_pixmap().samples:
-                    raise ValueError(f"Paper vector rendering mismatch: {filename}")
-        print("Verified 9 original vector renderings.")
+        cells = check_paper(BUILD / "tables", paper)
+        drawings = extract(paper, BUILD / "paper-figures")
     status = {
         "input": "frozen per-item arrays" if args.full else "reference summaries",
-        "numeric_cells_compared_with_pdf": 190 if args.check_paper else None,
+        "arxiv_id": ARXIV_ID if args.check_paper else None,
+        "numeric_cells_compared_with_pdf": cells,
+        "vector_drawings_checked": drawings,
         "theory_checks": args.theory,
         "tables": compare("tables", args.strict),
         "figures": compare("figures", args.strict),

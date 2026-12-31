@@ -1,6 +1,6 @@
 # Appendix C.2 · Maximal extension of a feasible pair
 
-[All tables](README.md) · [CSV](appendix-c2.csv) · [LaTeX](appendix-c2.tex) · [v16, page 13](../../paper/Select-CRC-v16.pdf#page=13)
+[All tables](README.md) · [CSV](appendix-c2.csv) · [LaTeX](appendix-c2.tex) · [arXiv page 13](https://arxiv.org/pdf/2612.49050v1#page=13)
 
 | Position | $P_j$ | $Q_j$ |
 | :--- | :--- | :--- |

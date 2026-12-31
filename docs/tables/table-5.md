@@ -1,6 +1,6 @@
 # Table 5 · Failures visible on the four-price grid
 
-[All tables](README.md) · [CSV](table-5.csv) · [LaTeX](table-5.tex) · [v16, page 36](../../paper/Select-CRC-v16.pdf#page=36)
+[All tables](README.md) · [CSV](table-5.csv) · [LaTeX](table-5.tex) · [arXiv page 36](https://arxiv.org/pdf/2612.49050v1#page=36)
 
 | Policy | On grid | Grid rate | Missed by grid | All prices | All-price rate |
 | :--- | ---: | ---: | ---: | ---: | ---: |

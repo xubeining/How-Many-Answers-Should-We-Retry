@@ -4,7 +4,7 @@
 
 **Beining Xu · Qiang Ma · Jiahao Yuan · Sichen Wang · Chengxi Kuang · Yixin Yang · Zhiyuan Wang · Kaidi Xu**
 
-[Paper](https://arxiv.org/pdf/2612.49050) &nbsp; / &nbsp; [All figures](docs/figures/README.md) &nbsp; / &nbsp; [All tables](docs/tables/README.md) &nbsp; / &nbsp; [Reproduction guide](docs/REPRODUCE.md) &nbsp; 
+[Paper](https://arxiv.org/pdf/2612.49050) &nbsp; / &nbsp; [arXiv record](https://arxiv.org/abs/2612.49050) &nbsp; / &nbsp; [All figures](docs/figures/README.md) &nbsp; / &nbsp; [All tables](docs/tables/README.md) &nbsp; / &nbsp; [Reproduction guide](docs/REPRODUCE.md)
 
 </div>
 
@@ -20,7 +20,7 @@ A coding assistant has enough credits to retry 20 of 40 answers. **Should it use
 <tr><td align="center"><strong>12,937</strong><br>prompts</td><td align="center"><strong>9</strong><br>datasets</td><td align="center"><strong>64,685</strong><br>paired retries</td><td align="center"><strong>5</strong><br>rounds</td><td align="center"><strong>450,000</strong><br>rotations per setting</td></tr>
 </table>
 
-From the repository root, use a fresh Python 3.12 environment. The supplied numerical records support offline replication on a CPU. No API key, model download or TeX installation is needed.
+From the repository root, use a fresh Python 3.12 environment. The supplied numerical records support offline replication on a CPU. No paper PDF, API key, model download or TeX installation is needed.
 
 ```bash
 python examples/decision.py
@@ -35,7 +35,7 @@ Open `build/figures/README.md` and `build/tables/README.md`. The script checks t
 | Inspect the original inputs and artifacts | `python reproduce.py --verify-only` |
 | Recompute all 16 summary CSVs from individual records, then draw every exhibit | `python reproduce.py --full` |
 | Check decision equivalence and exact gain intervals on finite cases | `python reproduce.py --theory` |
-| Check 190 numeric table cells against the paper | Install `requirements-audit.txt`, then run `python reproduce.py --check-paper` |
+| Compare 190 table cells with [arXiv v1](https://arxiv.org/pdf/2612.49050v1) and export the original figures | Install `requirements-audit.txt`, then run `python reproduce.py --check-paper` ([online or offline](docs/REPRODUCE.md#compare-directly-with-the-preprint)) |
 | Refit ranking, screening and forecasting models | [Optional refit instructions](refit/README.md) |
 
 ## What changes after calibration?
@@ -68,7 +68,7 @@ When credits expire, Select retains **92.8%** of Full's net gain while using **1
 2. **Certify.** A shared outcome path relates neighboring retry counts. Propagating the gain and fallback constraints gives simultaneous bounds even for choices Surface never makes.
 3. **Choose.** At a requested cap and price, maximize predicted utility over certified lengths. Abstention is always available. Generate only the purchased retries, then screen them.
 
-[Exact arithmetic implementation](src/select_crc/policy.py) · [Algorithm 1](paper/Select-CRC-v16.pdf#page=13) · [Projection and interval checks](tests/check_projection.py)
+[Exact arithmetic implementation](src/select_crc/policy.py) · [Algorithm 1](https://arxiv.org/pdf/2612.49050v1#page=13) · [Projection and interval checks](tests/check_projection.py)
 
 > The guarantee is marginal over exchangeable calibration and deployment batches. The ranking, flags, screening rule, forecasts and horizon are fixed before calibration. The observed 5% comes from one strict exceedance per group of 20 rotations. Individual answers can regress. The rotations reuse archived generations.
 
@@ -76,7 +76,7 @@ When credits expire, Select retains **92.8%** of Full's net gain while using **1
 
 | Directory | Contents |
 | --- | --- |
-| [Figures 1–9](docs/figures/README.md) | Replotted PNG and SVG, with [original vector figures](paper/figures) alongside the preprint |
+| [Figures 1–9](docs/figures/README.md) | Replotted PNG and SVG files and direct links to each original figure in the [arXiv PDF](https://arxiv.org/pdf/2612.49050v1#page=2) |
 | [Tables 1–5 and four appendix displays](docs/tables/README.md) | Markdown, CSV and LaTeX, with the data or derivation for each |
 | [Numerical data](data/README.md) | Results, case paths and the mapping from arrays to experiments |
 | [Replay](replay/README.md) | Per-item grades, scores and original decision kernels |

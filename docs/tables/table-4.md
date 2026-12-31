@@ -1,6 +1,6 @@
 # Table 4 · Outcomes if every answer were replaced
 
-[All tables](README.md) · [CSV](table-4.csv) · [LaTeX](table-4.tex) · [v16, page 30](../../paper/Select-CRC-v16.pdf#page=30)
+[All tables](README.md) · [CSV](table-4.csv) · [LaTeX](table-4.tex) · [arXiv page 30](https://arxiv.org/pdf/2612.49050v1#page=30)
 
 | Dataset | $N$ | First | Lost | Repairs | Regressions | Gain | $s$ | $K$ |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |

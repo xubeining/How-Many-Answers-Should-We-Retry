@@ -1,6 +1,6 @@
 # Table 2 · Two quotas under one calibration
 
-[All tables](README.md) · [CSV](table-2.csv) · [LaTeX](table-2.tex) · [v16, page 7](../../paper/Select-CRC-v16.pdf#page=7)
+[All tables](README.md) · [CSV](table-2.csv) · [LaTeX](table-2.tex) · [arXiv page 7](https://arxiv.org/pdf/2612.49050v1#page=7)
 
 | Quota | Full<br>$B$ | Full<br>$G$ | Select<br>Calls | Select<br>$G$ | Select<br>$L$ |
 | :--- | ---: | ---: | ---: | ---: | ---: |

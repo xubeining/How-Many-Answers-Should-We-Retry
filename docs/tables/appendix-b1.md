@@ -1,6 +1,6 @@
 # Appendix B.1 · Disjoint failures on a finite population
 
-[All tables](README.md) · [CSV](appendix-b1.csv) · [LaTeX](appendix-b1.tex) · [v16, page 12](../../paper/Select-CRC-v16.pdf#page=12)
+[All tables](README.md) · [CSV](appendix-b1.csv) · [LaTeX](appendix-b1.tex) · [arXiv page 12](https://arxiv.org/pdf/2612.49050v1#page=12)
 
 | Type | Multiplicity | $G_1$ | $G_2$ | $\mathcal{R}(1,0)$ | $\mathcal{R}(2,0)$ |
 | :--- | ---: | ---: | ---: | ---: | ---: |

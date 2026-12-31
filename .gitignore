@@ -1,5 +1,7 @@
 # Local build products
 /build/
+/paper/
+*.pdf
 /tmp/
 /dist/
 /replay/results/

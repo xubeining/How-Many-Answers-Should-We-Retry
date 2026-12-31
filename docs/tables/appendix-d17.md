@@ -1,6 +1,6 @@
 # Appendix D.17 · Two comparisons from the same graded batch
 
-[All tables](README.md) · [CSV](appendix-d17.csv) · [LaTeX](appendix-d17.tex) · [v16, page 26](../../paper/Select-CRC-v16.pdf#page=26)
+[All tables](README.md) · [CSV](appendix-d17.csv) · [LaTeX](appendix-d17.tex) · [arXiv page 26](https://arxiv.org/pdf/2612.49050v1#page=26)
 
 | Comparison | $c$ | $a$ | $k$ | $H$ | Minimum | Maximum |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
