@@ -1,8 +1,6 @@
 <div align="center">
 
-# How Many Answers Should We Retry?
-
-### The Limits of Re-optimization after Conformal Calibration
+# How Many Answers Should We Retry: The Limits of Re-optimization after Conformal Calibration
 
 **Beining Xu · Qiang Ma · Jiahao Yuan · Sichen Wang · Chengxi Kuang · Yixin Yang · Zhiyuan Wang · Kaidi Xu**
 
