@@ -4,7 +4,7 @@
 
 ### The Limits of Re-optimization after Conformal Calibration
 
-**Beining Xu · Sichen Wang · Chengxi Kuang · Yixin Yang · Zhiyuan Wang · Kaidi Xu**
+**Beining Xu · Qiang Ma · Jiahao Yuan · Sichen Wang · Chengxi Kuang · Yixin Yang · Zhiyuan Wang · Kaidi Xu**
 
 [Paper](https://arxiv.org/pdf/2612.49050) &nbsp; / &nbsp; [All figures](docs/figures/README.md) &nbsp; / &nbsp; [All tables](docs/tables/README.md) &nbsp; / &nbsp; [Reproduction guide](docs/REPRODUCE.md) &nbsp; / &nbsp; [中文说明](README.zh-CN.md)
 
